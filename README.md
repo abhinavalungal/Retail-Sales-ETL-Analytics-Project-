@@ -25,3 +25,5 @@ flowchart LR
 | When did each category peak? | Furniture: Oct 2022. Office Supplies: Feb 2023. Technology: Oct 2023 |
 
 `SQL_code.sql` also ranks the top 10 products and the top 5 products in each region, and compares 2022 with 2023 month by month.
+
+**Built with:** Python, pandas, SQLAlchemy, SQL Server (T-SQL), Jupyter.
