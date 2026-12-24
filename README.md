@@ -2,14 +2,14 @@
 
 
 ## 📌 Project Overview :
-Built an end-to-end **ETL and analytics pipeline** on **50K+ retail sales records** using **Python, SQLAlchemy, and SQL Server** to deliver actionable insights on top products, regional sales performance, and growth trends.
+Built an end-to-end **ETL and analytics pipeline** on **9,994 retail order records** using **Python, SQLAlchemy, and SQL Server** to deliver actionable insights on top products, regional sales performance, and growth trends.
 
 ---
 
 ## 🚀 Project Workflow :
 
 ### 🔹 Data Ingestion :
-- Imported **50,000+ retail order records** into SQL Server using Python and SQLAlchemy ORM.  
+- Imported **9,994 retail order records** into SQL Server using Python and SQLAlchemy ORM.  
 - Automated data loading pipeline for scalable ingestion.  
 
 ### 🔹 Data Cleaning & Feature Engineering :
