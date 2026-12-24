@@ -25,11 +25,3 @@ flowchart LR
 | When did each category peak? | Furniture: Oct 2022. Office Supplies: Feb 2023. Technology: Oct 2023 |
 
 `SQL_code.sql` also ranks the top 10 products and the top 5 products in each region, and compares 2022 with 2023 month by month.
-
-## Run it
-
-1. `pip install pandas sqlalchemy pyodbc`
-2. Set your SQL Server connection string in `Orders_analysis.py`.
-3. Run the script, then the queries in `SQL_code.sql`.
-
-**Built with:** Python, pandas, SQLAlchemy, SQL Server (T-SQL), Jupyter.
