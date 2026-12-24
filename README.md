@@ -1,42 +1,35 @@
-<h1 align="center">🛒 Retail Sales ETL & Analytics Pipeline</h1>
+# Retail Sales ETL & Analysis
 
+Cleans 9,994 retail orders with Python, loads them into SQL Server and answers five sales questions in SQL.
 
-## 📌 Project Overview :
-Built an end-to-end **ETL and analytics pipeline** on **9,994 retail order records** using **Python, SQLAlchemy, and SQL Server** to deliver actionable insights on top products, regional sales performance, and growth trends.
+```mermaid
+flowchart LR
+    A[orders.csv] --> B[pandas: clean and derive] --> C[(SQL Server)] --> D[SQL analysis]
+```
 
----
+## What the Python step does
 
-## 🚀 Project Workflow :
+- Treats `Not Available` and `unknown` as missing values.
+- Renames columns to lower case with underscores.
+- Derives discount, sale price and profit for each order line.
+- Parses order dates and drops the columns no longer needed.
+- Loads the result into SQL Server with pandas and SQLAlchemy.
 
-### 🔹 Data Ingestion :
-- Imported **9,994 retail order records** into SQL Server using Python and SQLAlchemy ORM.  
-- Automated data loading pipeline for scalable ingestion.  
+## What the data says
 
-### 🔹 Data Cleaning & Feature Engineering :
-- Handled **missing values** and standardized categorical fields (e.g., product categories, regions).  
-- Engineered new features for deeper analysis:  
-  - **Profit calculations** (Sales − Cost)  
-  - **Sales margins** (Profit ÷ Sales)  
-  - Time-based fields for trend analysis (Year, Quarter, Month).  
+| Question | Answer |
+|---|---|
+| Did sales grow? | 1.10M in 2022 to 1.12M in 2023, up 2.3% |
+| Which region sells most? | West (700K), then East (654K), Central (484K) and South (378K) |
+| Which sub-category grew most? | Machines, up 35K from 2022 to 2023 |
+| When did each category peak? | Furniture: Oct 2022. Office Supplies: Feb 2023. Technology: Oct 2023 |
 
-### 🔹 Business Analysis & Insights :
-- Wrote **SQL queries** to answer key business questions:  
-  - **Top-selling products** by revenue & quantity  
-  - **Regional sales performance** across markets  
-  - **Year-over-year sales growth trends**  
+`SQL_code.sql` also ranks the top 10 products and the top 5 products in each region, and compares 2022 with 2023 month by month.
 
----
+## Run it
 
-## 📊 Tools & Technologies :
-- **Python (Pandas, SQLAlchemy)**  
-- **SQL Server (T-SQL for transformations & analysis)**  
-- **Jupyter Notebook** for analysis & reporting  
+1. `pip install pandas sqlalchemy pyodbc`
+2. Set your SQL Server connection string in `Orders_analysis.py`.
+3. Run the script, then the queries in `SQL_code.sql`.
 
----
-
-## ✅ Key Outcomes :
-- Improved **data quality & consistency** through ETL.  
-- Delivered **insights into top-performing products & regions**.  
-- Identified **growth patterns** to support strategic decision-making.  
-
----
+**Built with:** Python, pandas, SQLAlchemy, SQL Server (T-SQL), Jupyter.
