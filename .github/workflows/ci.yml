@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MSSQL_SA_PASSWORD: Ci-only-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint
+        run: pipx run ruff==0.17.8 check .
+
+      - name: Build the image and start SQL Server
+        run: |
+          docker compose build --quiet pipeline
+          docker compose up -d --wait db
+
+      - name: Run the tests in the container, against SQL Server
+        run: docker compose run --rm -e REQUIRE_DATABASE=1 pipeline python -m pytest -v -p no:cacheprovider
+
+      - name: Load the orders and print the reports
+        run: docker compose run --rm pipeline
+
+      - name: Load the same file again and expect no changes
+        run: |
+          docker compose run --rm pipeline 2>&1 | tee second.log
+          grep -q "'inserted': 0, 'updated': 0" second.log
+
+      - name: SQL Server log
+        if: failure()
+        run: docker compose logs --tail 50 db
