@@ -39,7 +39,7 @@ flowchart TB
     C -->|fail| Q["rejected_orders, with every reason"]
     C -->|pass| S["Staging table"]
     S -->|MERGE| F["Star schema"]
-    F --> K{"Amounts match the file?"}
+    F --> K{"Amounts match staging?"}
     K -->|no| U["Undo the whole load"]
     K -->|yes| R["Six reports"]
 ```

@@ -94,9 +94,11 @@ def test_two_cities_can_share_a_postal_code(empty, orders_csv):
 
 def test_a_failed_load_changes_nothing(empty, orders_csv):
     pipeline.run(orders_csv({}), empty)
-    too_long = {"id": "3", "product": "X" * 30}
+    path = orders_csv({"price": "999"}, {"id": "2", "price": "0"}, name="bad.csv")
+    good, rejected = pipeline.split_bad_rows(pipeline.clean(pipeline.extract(path)))
+    # The file name is too long for its column, so this fails after fact_orders has already been updated
     with pytest.raises(Exception, match="truncated"):
-        pipeline.run(orders_csv({"price": "999"}, {"id": "2", "price": "0"}, too_long, name="bad.csv"), empty)
+        pipeline.load(empty, good, rejected, "x" * 201)
     assert value(empty, "SELECT list_price FROM fact_orders") == Decimal("260.00")
     assert value(empty, "SELECT COUNT(*) FROM rejected_orders") == 0
     assert value(empty, "SELECT COUNT(*) FROM etl_runs") == 1
