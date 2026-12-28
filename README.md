@@ -24,6 +24,8 @@ flowchart LR
 | Which sub-category grew most? | Machines, up 35K from 2022 to 2023 |
 | When did each category peak? | Furniture: Oct 2022. Office Supplies: Feb 2023. Technology: Oct 2023 |
 
+`List Price` in this dataset is the total for the order line, not the price of one unit: for the same product it rises with quantity. Sales are therefore not multiplied by quantity.
+
 `SQL_code.sql` also ranks the top 10 products and the top 5 products in each region, and compares 2022 with 2023 month by month.
 
 **Built with:** Python, pandas, SQLAlchemy, SQL Server (T-SQL), Jupyter.

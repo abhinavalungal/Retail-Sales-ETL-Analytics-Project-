@@ -34,7 +34,3 @@ import sqlalchemy as sal
 engine = sal.create_engine('mssql:..........')
 conn=engine.connect()
 df.to_sql('df_orders', con=conn , index=False, if_exists = 'append')
-
-
-#load the data into sql server using append option
-df.to_sql('df_orders', con=conn , index=False, if_exists = 'append')
