@@ -8,6 +8,12 @@
 
 *A personal project on a public practice dataset: 9,994 US orders from 2022 and 2023.*
 
+## Results
+
+- **9,994 orders read:** 9,487 loaded and 507 set aside with the reason.
+- **Safe to run twice:** loading the same file again adds and changes nothing.
+- **23 automated tests**, 4 of them on a real SQL Server. [See a passing run](https://github.com/abhinavalungal/Retail-Sales-ETL-Analytics-Project-/actions/runs/52333364221).
+
 ## The problem
 
 The file looks clean, but it isn't:
